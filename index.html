@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <p id="demo">This content should change</p><br>
+    <p id="demo2"></p>
+    <input type="text" id="inputE"><br>
+
+    <button class="btn" onclick="btnFunction()">Change Content</button>
+    <button class="btn" onclick="btnFunction2()">Add Element</button>
+    </div>
+
+    <div>
+        <h1>Creating and adding Elememt</h1>
+        <input type="text" id="item-input" placeholder="enter the item tex"><br>
+        <button class="btn" onclick="addItem()">Add Item</button>
+        <button class="btn" onclick="removeLastItem()">Remove last Item</button> <br>
+        <div class="dynamic-list">
+            <p class="item">Items will appear here....</p>
+            
+        </div>
+    </div>
+    
+
+    <script>
+
+        function btnFunction(){
+            const element = document.getElementById("demo")
+            const inputE = document.getElementById('inputE')
+            const newE = inputE.value.trim()
+
+            if(newE){
+                element.textContent = newE;
+                inputE.value= '';
+
+            }else{
+                element.innerHTML = "Please Write Something"
+                element.style.color = "red"
+            }
+        }
+        function btnFunction2(){
+
+            const element = document.getElementById("demo2")
+            element.innerHTML = "Josh you are welcome"
+       
+       
+        }
+    
+        let itemCounter = 0;
+        function addItem(){
+            const input = document.getElementById('item-input')
+            
+            const container = document.getElementById('dynamic-list')
+            const text =input.value.trim();
+
+            if(!text){
+                alert("Please write some text")
+            }
+
+            itemCounter ++
+            const newItem = document.createElement('div')
+            newItem.className = "item"
+            newItem.innerHTML = `<strong>item${itemCounter}<strong>${text}`
+
+            container.appendChild(newItem)
+        }
+    </script>
+</body>
+</html>
